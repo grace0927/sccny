@@ -39,11 +39,11 @@ Generates the Sunday worship Google Slides deck from pasted worship-order text. 
 **Listing generated decks** (`GET /api/admin/ppt/generated`): `lib/google-drive.ts` `listGeneratedPresentations(folderId)` lists presentations in `GOOGLE_SLIDES_OUTPUT_FOLDER_ID` via the Drive API — **Drive is still the source of truth for which decks exist.** Each file is then joined against `WorshipOrder.presentationId` (one `findMany`) and returned as `{ ...file, program: { serviceDate, rawText, data } | null }`; `program` is null for decks with no stored snapshot.
 
 ## Service schedule
-The Sunday duty roster lives in a Google Sheet with one tab per year. It feeds the PPT role placeholders and the public `/schedule` page.
+The Sunday duty roster lives in a Google Sheet with one tab per year. It feeds the PPT role placeholders and the members-only `/schedule` page.
 - **Setting**: `SystemConfig` key `schedule_sheet_url`, edited at `/admin/settings` (`components/admin/settings/ScheduleSettings.tsx`, API `GET`/`PUT /api/admin/settings/schedule`, permission `settings.manage`). Falls back to `GOOGLE_SCHEDULE_SHEET_ID` when unset. `PUT` reads the sheet first and returns 422 (`unreadable` / `noTab` / `noDates`) instead of saving one that doesn't work; slide roles with no column are returned as `missingRoles` warnings.
 - **`lib/service-schedule.ts`** — pure, unit-tested: `parseScheduleUrl`, `pickScheduleTab`, `parseScheduleRows`, `rolesForDate`, `missingSlideRoles`. `pickScheduleTab` uses the tab in the URL unless its title names a different year, then the tab titled exactly `YYYY`. So a new year's tab is picked up without touching the setting, and the wrong year's roster is never served.
 - **`lib/service-schedule-source.ts`** — Sheets/DB I/O: `getScheduleUrl`, `loadSchedule` (throws when unreadable, null when there is no tab), `loadScheduleCached` (5 min, tag `service-schedule`, expired on save), `fetchServiceRoles`.
-- **Page**: `app/[locale]/schedule` — no sign-in, `noindex`. This/next Sunday cards plus the full year; `?year=` switches to next year once its tab exists. "Today" is New York time (`getChurchToday()`).
+- **Page**: `app/[locale]/schedule` — ACTIVE members only (signed-out visitors go to sign-in, others to `/my-account`), `noindex`; linked from the Member Corner nav, not the public menu. This/next Sunday cards plus the full year; `?year=` switches to next year once its tab exists. "Today" is New York time (`getChurchToday()`).
 
 ## Live Translation
 Real-time translation feed for services. Permission `translation.operate` (legacy alias `tools.translation.operate`).

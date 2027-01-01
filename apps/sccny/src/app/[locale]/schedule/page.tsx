@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Card, CardContent } from "dark-blue";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Link } from "@/i18n/navigation";
+import { prisma } from "@/lib/db";
 import { cn } from "@/lib/utils";
+import { stackServerApp } from "@/stack/server";
 import { getChurchToday, getComingSunday, toDateInputValue } from "@/lib/service-date";
 import type { ScheduleColumn, ServiceSchedule } from "@/lib/service-schedule";
 import {
@@ -15,7 +18,8 @@ import {
 
 export const dynamic = "force-dynamic";
 
-// Anyone may open the page, but volunteers' names shouldn't be searchable.
+// Active members only: the roster lists volunteers' names. Crawlers are
+// redirected to sign-in; noindex covers anything that still reaches the page.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 interface PageProps {
@@ -37,6 +41,19 @@ async function loadYears(years: number[]): Promise<(LoadedSchedule | null)[] | "
 export default async function SchedulePage({ params, searchParams }: PageProps) {
   const { locale } = await params;
   const { year: yearParam } = await searchParams;
+
+  const user = await stackServerApp.getUser();
+  if (!user) {
+    redirect(`/handler/sign-in?after_auth_return_to=/${locale}/schedule`);
+  }
+  const member = await prisma.member.findUnique({
+    where: { userId: user.id },
+    select: { status: true },
+  });
+  if (member?.status !== "ACTIVE") {
+    redirect(`/${locale}/my-account`);
+  }
+
   const t = await getTranslations("Schedule");
 
   // The sheet reuses some English headers ("Worship leader" is both 司会 and

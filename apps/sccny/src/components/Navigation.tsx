@@ -16,14 +16,7 @@ const navigation = [
       { name: "MINISTRIES", href: "/about/ministries" },
     ],
   },
-  {
-    name: "MEETING TIMES",
-    href: "/meeting-times",
-    sublinks: [
-      { name: "MEETING TIMES", href: "/meeting-times" },
-      { name: "SERVICE SCHEDULE", href: "/schedule" },
-    ],
-  },
+  { name: "MEETING TIMES", href: "/meeting-times" },
   {
     name: "MESSAGES",
     href: "/messages",
