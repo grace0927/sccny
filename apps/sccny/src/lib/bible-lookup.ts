@@ -22,7 +22,8 @@ export type { ParsedRef, VerseSegment } from "./bible-reference";
 
 let sheetsClient: sheets_v4.Sheets | null = null;
 
-function getSheetsClient(): sheets_v4.Sheets {
+/** Read-only Sheets client, shared with `service-schedule-source.ts`. */
+export function getSheetsClient(): sheets_v4.Sheets {
   if (sheetsClient) return sheetsClient;
 
   const credentialsJson = process.env.GOOGLE_SERVICE_ACCOUNT_CREDENTIALS;

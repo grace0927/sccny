@@ -16,7 +16,8 @@
     "PASTORAL SEARCH": "Pastoral Search",
     "CONTACT US": "Contact Us",
     "MEMBER CORNER": "Member Corner",
-    "LANGUAGE": "Language"
+    "LANGUAGE": "Language",
+    "SERVICE SCHEDULE": "Service Schedule"
   },
   "Home": {
     "churchName": "Suffolk Christian Church",
@@ -361,7 +362,8 @@
       "templates": "PPT Generation",
       "generatedPpt": "Generated Slides",
       "auditLog": "Audit Log",
-      "community": "Community"
+      "community": "Community",
+      "settings": "Settings"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -975,5 +977,40 @@
     "deleteError": "Failed to delete post.",
     "hasImage": "Has image",
     "deleteConfirm": "Are you sure you want to delete this post? This action cannot be undone."
+  },
+  "Schedule": {
+    "title": "Service Schedule",
+    "description": "Who is serving each Sunday. Updated from the church schedule within a few minutes of any change.",
+    "thisSunday": "This Sunday",
+    "nextSunday": "Next Sunday",
+    "fullYear": "{year} schedule",
+    "date": "Date",
+    "notScheduled": "Nothing is scheduled for this date yet.",
+    "unavailable": "The schedule has not been published yet.",
+    "loadError": "The schedule could not be loaded. Please try again in a few minutes."
+  },
+  "AdminSettings": {
+    "title": "Settings",
+    "noPermission": "You do not have permission to change settings.",
+    "schedule": {
+      "title": "Service schedule",
+      "description": "The Google Sheet used for the public schedule page and for the roles on generated slides.",
+      "urlLabel": "Google Sheet URL",
+      "urlHint": "Open the tab for the new year in Google Sheets and copy the address from your browser. The sheet must be shared with the website's Google service account, or with anyone who has the link.",
+      "save": "Check and save",
+      "checking": "Checking…",
+      "saved": "Saved.",
+      "inUse": "Using tab \"{tab}\" with {count} Sundays.",
+      "view": "View schedule",
+      "missingRoles": "These columns were not found and will be blank on slides: {roles}",
+      "errors": {
+        "invalidUrl": "This is not a Google Sheets URL.",
+        "unreadable": "The sheet could not be read. Check the URL and that the sheet is shared.",
+        "noTab": "The sheet has no tab for {year}.",
+        "noDates": "The {year} tab has no dates in its first column.",
+        "loadFailed": "Settings could not be loaded.",
+        "saveFailed": "Settings could not be saved. Please try again."
+      }
+    }
   }
 }

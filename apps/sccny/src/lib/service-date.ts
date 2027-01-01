@@ -15,6 +15,15 @@ export function getComingSunday(from: Date = new Date()): Date {
   return d;
 }
 
+/** Today's date in New York at local midnight; the server itself runs in UTC. */
+export function getChurchToday(): Date {
+  const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" })
+    .format(new Date())
+    .split("-")
+    .map(Number);
+  return new Date(y, m - 1, d);
+}
+
 /** Format a Date as a `YYYY-MM-DD` local date string (date-input value). */
 export function toDateInputValue(d: Date): string {
   const y = d.getFullYear();

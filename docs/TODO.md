@@ -100,7 +100,7 @@ New models required across all features (cumulative):
 | `WorshipOrder` | PPT Generation |
 | `WorshipOrderItem` | PPT Generation |
 | `BibleVerse` | Bible Lookup — *planned, not yet in schema* (verse text currently comes from a Google Sheet) |
-| `SystemConfig` | Community Feed |
+| `SystemConfig` | Community Feed, Service Schedule setting |
 | `CommunityPost` | Community Feed |
 
 ## Package Dependencies

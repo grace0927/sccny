@@ -9,8 +9,8 @@ import {
   handleCommunionSlides,
   copyHymnSlides,
   buildPresentationUrl,
-  fetchServiceRoles,
 } from "@/lib/google-slides";
+import { fetchServiceRoles } from "@/lib/service-schedule-source";
 import { WorshipOrderData, collectScriptureRefs } from "@/lib/parse-worship-order";
 import { resolveReference } from "@/lib/bible-lookup";
 import { BibleReferenceError } from "@/lib/bible-reference";
@@ -21,7 +21,6 @@ import { Prisma } from "@/generated/prisma";
 const TEMPLATE_ID = process.env.GOOGLE_SLIDES_TEMPLATE_ID!;
 const HYMN_BANK_ID = process.env.GOOGLE_HYMN_BANK_ID!;
 const OUTPUT_FOLDER_ID = process.env.GOOGLE_SLIDES_OUTPUT_FOLDER_ID!;
-const SCHEDULE_SHEET_ID = process.env.GOOGLE_SCHEDULE_SHEET_ID;
 const BIBLE_SHEET_ID = process.env.GOOGLE_BIBLE_SHEET_ID;
 
 export async function POST(request: NextRequest) {
@@ -68,10 +67,12 @@ export async function POST(request: NextRequest) {
     const sundayDate = formatCompact(thisSunday);
     const title = sundayDate;
 
-    // Fetch service roles from schedule sheet (non-fatal if not configured)
-    const roles = SCHEDULE_SHEET_ID
-      ? await fetchServiceRoles(SCHEDULE_SHEET_ID, thisSunday, nextSunday)
-      : { thisWeek: {}, nextWeek: {} };
+    // Fetch service roles from the schedule sheet (non-fatal: {} when unavailable)
+    const [thisWeek, nextWeek] = await Promise.all([
+      fetchServiceRoles(thisSunday),
+      fetchServiceRoles(nextSunday),
+    ]);
+    const roles = { thisWeek, nextWeek };
 
     // Look up hymn records from DB: English titles (for {C22}–{C25} placeholders),
     // indexed bank-slide ranges, and stored lyrics (slide-copy fallbacks)
