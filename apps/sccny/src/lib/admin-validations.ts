@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseScheduleUrl } from "./service-schedule";
 
 // Role schemas
 export const RoleCreateSchema = z.object({
@@ -438,6 +439,16 @@ export type WorshipOrderCreateType = z.infer<typeof WorshipOrderCreateSchema>;
 export type WorshipOrderUpdateType = z.infer<typeof WorshipOrderUpdateSchema>;
 export type TranslationSessionCreateType = z.infer<typeof TranslationSessionCreateSchema>;
 export type TranslationEntryCreateType = z.infer<typeof TranslationEntryCreateSchema>;
+
+// ── Settings ──
+
+export const ScheduleSettingsSchema = z.object({
+  url: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((v) => parseScheduleUrl(v) !== null, "Not a Google Sheets URL"),
+});
 
 export type GetAdminSermonsQueryType = z.infer<typeof GetAdminSermonsQuerySchema>;
 export type SermonAdminCreateType = z.infer<typeof SermonAdminCreateSchema>;

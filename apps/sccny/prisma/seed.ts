@@ -81,6 +81,8 @@ const permissions = [
   { key: "tools.ppt.generate", name: "Generate PPT (Tools)", resource: "tools", action: "ppt.generate" },
   // Community
   { key: "community.manage", name: "Manage Community Posts", resource: "community", action: "manage" },
+  // Settings
+  { key: "settings.manage", name: "Manage Site Settings", resource: "settings", action: "manage" },
 ];
 
 interface RoleDefinition {

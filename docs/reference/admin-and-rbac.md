@@ -40,9 +40,11 @@ return NextResponse.json({ data, pagination: { page, limit, total, totalPages } 
   - `templates.*` view/create/edit (PPT templates)
   - `ppt.*` view/create/edit/delete/generate (+ legacy alias `tools.ppt.generate`)
   - `translation.operate` (+ legacy alias `tools.translation.operate`)
-  - `audit.*` view/export · `community.manage`
+  - `audit.*` view/export · `community.manage` · `settings.manage`
 
 Admin routes: `app/api/admin/roles` (+ `[id]/permissions`, `[id]/users`), `permissions` (+ `mine`), `users` (+ `invite`/`[id]/enable`/`disable`/`roles`).
+
+**Adding a permission to a live database:** `prisma/seed.ts` deletes and recreates every system role's permissions, which discards changes made in the role editor. Use a targeted script such as `prisma/grant-settings-permission.ts` instead.
 
 ## Audit log
 - `lib/audit.ts` `logAction(input)` writes an `AuditLog` row. `action` is a fixed union: `CREATE | UPDATE | DELETE | LOGIN | EXPORT | SYNC | APPROVE | REJECT | DEACTIVATE | REACTIVATE | INVITE | DISABLE | ENABLE`. Call it after every admin mutation with `oldValues`/`newValues`.

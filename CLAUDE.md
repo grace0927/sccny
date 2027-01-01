@@ -17,7 +17,7 @@ pnpm lint            # turbo → eslint . (flat config, eslint-config-next)
 # Type-check (from apps/sccny) — the other correctness gate
 node <ts>/tsc --noEmit   # see memory MEMORY.md for exact tsc/prisma paths
 
-pnpm test            # vitest (from apps/sccny); currently covers lib/bible-reference.ts only
+pnpm test            # vitest (from apps/sccny); covers lib/bible-reference.ts and lib/service-schedule.ts
 
 # Database (from apps/sccny)
 pnpm exec prisma generate                              # Generate client
@@ -36,7 +36,7 @@ pnpm exec prisma studio                                # GUI
 - `app/api/` — REST routes: `admin/*` (permission-gated), public (`sermons`, `news`, `announcements`, `events`), `member/*` (self-service), `tools/*` (ppt, translation, bible), `tasks/*` (cron sync).
 - `app/[locale]/` — localized pages (incl. `admin/`, `my-account/`, `tools/`, `messages/`).
 - `components/` — `admin/`, `member-corner/`, `sermons/`, `news/`, `tools/`.
-- `lib/` — `db.ts` (Prisma singleton), `validations.ts` / `admin-validations.ts` (Zod), `permissions.ts` + `permissions-client.ts` (RBAC), `admin-auth.ts`, `audit.ts`, `google-slides.ts` / `google-drive.ts` / `bible-reference.ts` (shared, pure, unit-tested Bible reference parser) + `bible-lookup.ts` (its Sheets I/O) / `parse-worship-order.ts` / `hymn-lyrics.ts` (web lyric scrapers) / `service-date.ts`, `sermon-scraper.ts` / `news-scraper.ts`.
+- `lib/` — `db.ts` (Prisma singleton), `validations.ts` / `admin-validations.ts` (Zod), `permissions.ts` + `permissions-client.ts` (RBAC), `admin-auth.ts`, `audit.ts`, `google-slides.ts` / `google-drive.ts` / `bible-reference.ts` (shared, pure, unit-tested Bible reference parser) + `bible-lookup.ts` (its Sheets I/O) / `parse-worship-order.ts` / `service-schedule.ts` (pure, unit-tested duty-roster parser) + `service-schedule-source.ts` (its Sheets/DB I/O) / `hymn-lyrics.ts` (web lyric scrapers) / `service-date.ts`, `sermon-scraper.ts` / `news-scraper.ts`.
 - `messages/` — `en.json` / `zh.json`. `generated/` — Prisma types (lint-excluded).
 
 ### Data models (full fields in `schema.prisma`)
@@ -68,7 +68,7 @@ Read the relevant doc before working on a subsystem — each has file maps, data
 See `turbo.json` for the authoritative list.
 - `DATABASE_URL`, `STACK_SECRET_SERVER_KEY`, `CRON_SECRET`
 - Google service account: `GOOGLE_SERVICE_ACCOUNT_CREDENTIALS` (JSON) or `GOOGLE_APPLICATION_CREDENTIALS` (path)
-- Google IDs: `GOOGLE_DRIVE_FOLDER_ID` (community images), `GOOGLE_SLIDES_TEMPLATE_ID`, `GOOGLE_HYMN_BANK_ID`, `GOOGLE_BIBLE_SHEET_ID`, `GOOGLE_SLIDES_OUTPUT_FOLDER_ID`, `GOOGLE_SCHEDULE_SHEET_ID` (optional)
+- Google IDs: `GOOGLE_DRIVE_FOLDER_ID` (community images), `GOOGLE_SLIDES_TEMPLATE_ID`, `GOOGLE_HYMN_BANK_ID`, `GOOGLE_BIBLE_SHEET_ID`, `GOOGLE_SLIDES_OUTPUT_FOLDER_ID`, `GOOGLE_SCHEDULE_SHEET_ID` (optional fallback; the schedule sheet is set at `/admin/settings`)
 - Worship-order parsing: `GEMINI_API_KEY` (optional; falls back to rule-based parser), `GEMINI_MODEL` (default `gemini-2.5-flash-lite`)
 
 ## Roadmap & Docs Maintenance

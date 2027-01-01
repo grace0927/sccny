@@ -16,7 +16,8 @@
     "PASTORAL SEARCH": "寻牧启事",
     "CONTACT US": "联系我们",
     "MEMBER CORNER": "会员专区",
-    "LANGUAGE": "语言"
+    "LANGUAGE": "语言",
+    "SERVICE SCHEDULE": "服事表"
   },
   "Home": {
     "churchName": "施福基督教会",
@@ -370,7 +371,8 @@
       "templates": "生成PPT",
       "generatedPpt": "已生成幻灯片",
       "auditLog": "审计日志",
-      "community": "社区管理"
+      "community": "社区管理",
+      "settings": "设置"
     },
     "dashboard": {
       "title": "仪表盘",
@@ -984,5 +986,40 @@
     "deleteError": "删除失败。",
     "hasImage": "含图片",
     "deleteConfirm": "确定要删除这条帖子吗？此操作无法撤销。"
+  },
+  "Schedule": {
+    "title": "服事表",
+    "description": "每个主日的服事安排。教会服事表更新后，几分钟内会同步到这里。",
+    "thisSunday": "本主日",
+    "nextSunday": "下主日",
+    "fullYear": "{year} 年服事表",
+    "date": "日期",
+    "notScheduled": "这一天还没有安排。",
+    "unavailable": "服事表尚未发布。",
+    "loadError": "无法加载服事表，请几分钟后再试。"
+  },
+  "AdminSettings": {
+    "title": "设置",
+    "noPermission": "您没有修改设置的权限。",
+    "schedule": {
+      "title": "服事表",
+      "description": "公开的服事表页面和生成幻灯片中的同工名单都使用这份 Google 表格。",
+      "urlLabel": "Google 表格网址",
+      "urlHint": "在 Google 表格中打开新一年的工作表，复制浏览器地址栏中的网址。表格需要与网站的 Google 服务账号共享，或设为知道链接的人可查看。",
+      "save": "检查并保存",
+      "checking": "检查中…",
+      "saved": "已保存。",
+      "inUse": "正在使用工作表“{tab}”，共 {count} 个主日。",
+      "view": "查看服事表",
+      "missingRoles": "找不到以下栏目，幻灯片上将留空：{roles}",
+      "errors": {
+        "invalidUrl": "这不是 Google 表格网址。",
+        "unreadable": "无法读取表格，请检查网址以及表格是否已共享。",
+        "noTab": "表格中没有 {year} 年的工作表。",
+        "noDates": "{year} 年工作表的第一栏没有日期。",
+        "loadFailed": "无法加载设置。",
+        "saveFailed": "无法保存设置，请重试。"
+      }
+    }
   }
 }
