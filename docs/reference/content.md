@@ -22,6 +22,10 @@ All admin routes follow the standard admin API pattern (see `admin-and-rbac.md`)
 ## Events
 - **Models**: `Event` (bilingual, type, recurrence, status) + `EventRegistration` (status REGISTERED|CANCELLED|ATTENDED).
 - **Public**: `app/api/events` (+ `[id]`, `[id]/register`). **Admin**: `app/api/admin/events` (+ `[id]`, `[id]/registrations`); UI `app/[locale]/admin/events` (+ `[id]`) + `components/admin/events/`. Permissions `events.view/create/edit/delete/registrations`.
+- **Times**: the admin form's New York clock time is stored as if it were UTC (7 pm → `19:00Z`). Format event times with `timeZone: "UTC"` and filter with `upcomingEventsWhere()` (`lib/upcoming-events.ts`, unit-tested), not `new Date()`.
+
+## Home page
+`app/[locale]/page.tsx` shows the latest `SERMON`-type sermon and the next 3 published events via `getHomeContent()` (`lib/home-content.ts`, cached 10 min; a failed query shows the empty state). There is no public events page yet, so events link only to their `registrationUrl`.
 
 ## Content CMS (ContentPage)
 - **Models**: `ContentPage` (slug-based bilingual CMS page) + `ContentRevision` (version history) + `MediaAsset`.

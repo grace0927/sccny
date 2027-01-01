@@ -25,7 +25,16 @@
     "campusFellowship": "校园团契",
     "seekingTruth": "真理追求",
     "learnMore": "了解更多",
-    "sundayWorship": "主日崇拜"
+    "sundayWorship": "主日崇拜",
+    "latestSermon": "最新讲道",
+    "listenToSermon": "收听",
+    "allSermons": "所有讲道",
+    "noSermon": "暂时没有讲道录音。",
+    "upcomingEvents": "近期活动",
+    "noEvents": "目前没有近期活动。",
+    "register": "报名",
+    "newsAndAnnouncements": "新闻与通告",
+    "readAll": "查看全部"
   },
   "Footer": {
     "aboutUs": "关于我们",

@@ -25,7 +25,16 @@
     "campusFellowship": "CampusFellowship",
     "seekingTruth": "Seeking Truth",
     "learnMore": "Learn More",
-    "sundayWorship": "Sunday Worship"
+    "sundayWorship": "Sunday Worship",
+    "latestSermon": "Latest Sermon",
+    "listenToSermon": "Listen",
+    "allSermons": "All Sermons",
+    "noSermon": "No sermon is available right now.",
+    "upcomingEvents": "Upcoming Events",
+    "noEvents": "No upcoming events at this time.",
+    "register": "Register",
+    "newsAndAnnouncements": "News & Announcements",
+    "readAll": "Read All"
   },
   "Footer": {
     "aboutUs": "About Us",

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { upcomingEventsWhere } from "@/lib/upcoming-events";
 
 export async function GET(request: NextRequest) {
   try {
@@ -7,12 +8,7 @@ export async function GET(request: NextRequest) {
     const page = parseInt(searchParams.get("page") || "1");
     const limit = Math.min(parseInt(searchParams.get("limit") || "20"), 100);
 
-    const now = new Date();
-
-    const where = {
-      status: "PUBLISHED" as const,
-      endDate: { gte: now },
-    };
+    const where = upcomingEventsWhere();
 
     const [data, total] = await Promise.all([
       prisma.event.findMany({
