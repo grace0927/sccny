@@ -1,14 +1,31 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Carousel from "@/components/Carousel";
 import NewsList from "@/components/news/NewsList";
 import Image from "next/image";
 import Link from "next/link";
+import { Link as LocaleLink } from "@/i18n/navigation";
+import { getHomeContent } from "@/lib/home-content";
 import { Card, CardContent, CardTitle, CardFooter, Button } from "dark-blue";
 
-export default function Home() {
-  const t = useTranslations("Home");
+export const dynamic = "force-dynamic";
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations("Home");
+  const { sermon, events } = await getHomeContent();
+
+  // Both dates are stored as plain calendar/clock values in UTC.
+  const dateLocale = locale === "en" ? "en-US" : "zh-CN";
+  const formatDate = (iso: string) =>
+    new Intl.DateTimeFormat(dateLocale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+  const formatDateTime = (iso: string) =>
+    new Intl.DateTimeFormat(dateLocale, {
+      dateStyle: "full",
+      timeStyle: "short",
+      timeZone: "UTC",
+    }).format(new Date(iso));
 
   return (
     <>
@@ -108,62 +125,86 @@ export default function Home() {
           {/* Latest Sermon Section */}
           <div className="mt-16 bg-muted p-8 rounded-lg">
             <h2 className="text-2xl font-bold text-foreground mb-4">
-              Latest Sermon
+              {t("latestSermon")}
             </h2>
-            <div className="flex flex-col md:flex-row items-center justify-between">
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">
-                  拆毁隔断的墙 – 黄克斌 - July 13, 2025
-                </h3>
+            {sermon ? (
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground">
+                    <LocaleLink
+                      href={`/messages/sermon-recordings/${sermon.id}`}
+                      className="hover:text-primary"
+                    >
+                      {sermon.title}
+                    </LocaleLink>
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {sermon.speaker} · {formatDate(sermon.date)}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {sermon.audioUrl && (
+                    <Button asChild>
+                      <a href={sermon.audioUrl} target="_blank" rel="noopener noreferrer">
+                        {t("listenToSermon")}
+                      </a>
+                    </Button>
+                  )}
+                  <Button variant="outline" asChild>
+                    <LocaleLink href="/messages/sermon-recordings">{t("allSermons")}</LocaleLink>
+                  </Button>
+                </div>
               </div>
-              <div className="mt-4 md:mt-0">
-                <Button asChild>
-                  <a
-                    href="http://www.scc-ny.org/wp-content/uploads/2025/07/拆毁隔断的墙-黄克斌.mp3"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Download Latest Sermon
-                  </a>
-                </Button>
-              </div>
-            </div>
+            ) : (
+              <p className="text-muted-foreground">{t("noSermon")}</p>
+            )}
           </div>
 
           {/* News and Events Section */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Upcoming Events */}
             <div>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-foreground">
-                  Upcoming Events
-                </h2>
-                <Link
-                  href="/events"
-                  className="text-primary hover:text-primary/80"
-                >
-                  View All
-                </Link>
-              </div>
-              <div className="space-y-4">
-                <p className="text-muted-foreground">
-                  No upcoming events at this time.
-                </p>
-              </div>
+              <h2 className="text-2xl font-bold text-foreground mb-6">{t("upcomingEvents")}</h2>
+              {events.length === 0 ? (
+                <p className="text-muted-foreground">{t("noEvents")}</p>
+              ) : (
+                <ul className="space-y-6">
+                  {events.map((event) => (
+                    <li key={event.id} className="border-b border-border pb-4">
+                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                        {locale === "en" ? event.titleEn : event.titleZh}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {formatDateTime(event.startDate)}
+                      </p>
+                      {event.location && (
+                        <p className="text-sm text-muted-foreground">{event.location}</p>
+                      )}
+                      {event.registrationUrl && (
+                        <a
+                          href={event.registrationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-block text-sm font-medium text-primary hover:text-primary/80"
+                        >
+                          {t("register")}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             {/* News & Announcements */}
             <div>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-foreground">
-                  News & Announcements
+                  {t("newsAndAnnouncements")}
                 </h2>
-                <Link
-                  href="/news"
-                  className="text-primary hover:text-primary/80"
-                >
-                  Read All
-                </Link>
+                <LocaleLink href="/news" className="text-primary hover:text-primary/80">
+                  {t("readAll")}
+                </LocaleLink>
               </div>
               <NewsList limit={3} />
             </div>
