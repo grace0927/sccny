@@ -8,7 +8,7 @@ Current-state architecture for member management, member self-service, and the c
 - **Permissions**: `members.view/create/edit/approve/deactivate/export/import`. Approval workflow drives the PENDING→ACTIVE/REJECTED transitions; each transition is audit-logged with the matching action (`APPROVE`/`REJECT`/`DEACTIVATE`/`REACTIVATE`).
 
 ## Member Corner (self-service)
-- Pages under `app/[locale]/my-account/`: `profile`, `prayer-requests`, `community`. Shell/components in `components/member-corner/` (`MemberShell`, `MemberDashboard`, `MemberStatusBanner`, `ProfileForm`, `PrayerRequests`, `CommunityFeed`).
+- Pages under `app/[locale]/my-account/`: `profile`, `prayer-requests`, `community`. Shell/components in `components/member-corner/` (`MemberShell`, `MemberDashboard`, `MemberStatusBanner`, `ProfileForm`, `PrayerRequests`, `CommunityFeed`). The shell nav also links to the members-only `/schedule` page (see `tools.md`).
 - **Member API** (auth'd member, keyed off the Stack Auth user — not permission-gated like admin): `app/api/member/me` (+ `me/prayer-requests`, `me/reapply`).
 - `MemberStatusBanner` reflects `Member.status`; most self-service features require an ACTIVE member.
 

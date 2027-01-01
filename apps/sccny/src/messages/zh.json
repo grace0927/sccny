@@ -16,8 +16,7 @@
     "PASTORAL SEARCH": "寻牧启事",
     "CONTACT US": "联系我们",
     "MEMBER CORNER": "会员专区",
-    "LANGUAGE": "语言",
-    "SERVICE SCHEDULE": "服事表"
+    "LANGUAGE": "语言"
   },
   "Home": {
     "churchName": "施福基督教会",
@@ -585,6 +584,7 @@
     "prayerRequests": "代祷请求",
     "prayerRequestsDesc": "提交并跟踪您的代祷请求。",
     "community": "社区",
+    "serviceSchedule": "服事表",
     "communityDesc": "与其他会友交流分享。",
     "quickActions": "快速操作",
     "pendingBanner": "您的会友申请正在审核中。",
@@ -1003,7 +1003,7 @@
     "noPermission": "您没有修改设置的权限。",
     "schedule": {
       "title": "服事表",
-      "description": "公开的服事表页面和生成幻灯片中的同工名单都使用这份 Google 表格。",
+      "description": "仅限会友查看的服事表页面和生成幻灯片中的同工名单都使用这份 Google 表格。",
       "urlLabel": "Google 表格网址",
       "urlHint": "在 Google 表格中打开新一年的工作表，复制浏览器地址栏中的网址。表格需要与网站的 Google 服务账号共享，或设为知道链接的人可查看。",
       "save": "检查并保存",

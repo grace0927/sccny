@@ -16,6 +16,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/my-account/profile", labelKey: "profile" },
   { href: "/my-account/prayer-requests", labelKey: "prayerRequests", activeOnly: true },
   { href: "/my-account/community", labelKey: "community", activeOnly: true },
+  { href: "/schedule", labelKey: "serviceSchedule", activeOnly: true },
 ];
 
 interface MemberShellProps {

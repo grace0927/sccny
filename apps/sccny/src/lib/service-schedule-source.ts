@@ -59,7 +59,7 @@ export async function loadSchedule(url: string, year: number): Promise<LoadedSch
   return { tab, schedule: parseScheduleRows(cells, year) };
 }
 
-/** `loadSchedule` for public traffic: at most one sheet read per 5 minutes. */
+/** `loadSchedule` for page views: at most one sheet read per 5 minutes. */
 export const loadScheduleCached = unstable_cache(loadSchedule, ["service-schedule"], {
   revalidate: 300,
   tags: [SCHEDULE_CACHE_TAG],

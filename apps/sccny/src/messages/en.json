@@ -16,8 +16,7 @@
     "PASTORAL SEARCH": "Pastoral Search",
     "CONTACT US": "Contact Us",
     "MEMBER CORNER": "Member Corner",
-    "LANGUAGE": "Language",
-    "SERVICE SCHEDULE": "Service Schedule"
+    "LANGUAGE": "Language"
   },
   "Home": {
     "churchName": "Suffolk Christian Church",
@@ -585,6 +584,7 @@
     "prayerRequests": "Prayer Requests",
     "prayerRequestsDesc": "Submit and track your prayer requests.",
     "community": "Community",
+    "serviceSchedule": "Service Schedule",
     "communityDesc": "Connect and share with fellow members.",
     "quickActions": "Quick Actions",
     "pendingBanner": "Your membership application is being reviewed.",
@@ -1003,7 +1003,7 @@
     "noPermission": "You do not have permission to change settings.",
     "schedule": {
       "title": "Service schedule",
-      "description": "The Google Sheet used for the public schedule page and for the roles on generated slides.",
+      "description": "The Google Sheet used for the members-only schedule page and for the roles on generated slides.",
       "urlLabel": "Google Sheet URL",
       "urlHint": "Open the tab for the new year in Google Sheets and copy the address from your browser. The sheet must be shared with the website's Google service account, or with anyone who has the link.",
       "save": "Check and save",
